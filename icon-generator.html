@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Icon Generator</title>
+</head>
+<body>
+    <canvas id="canvas" width="512" height="512" style="border: 1px solid #ccc;"></canvas>
+    <div id="links"></div>
+    
+    <script>
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const linksDiv = document.getElementById('links');
+    
+    function drawIcon(size) {
+        const tempCanvas = document.createElement('canvas');
+        tempCanvas.width = size;
+        tempCanvas.height = size;
+        const tempCtx = tempCanvas.getContext('2d');
+        
+        // Light green background with rounded corners
+        const cornerRadius = size * 0.176; // ~90/512
+        tempCtx.fillStyle = '#90EE90';
+        tempCtx.beginPath();
+        tempCtx.roundRect(0, 0, size, size, cornerRadius);
+        tempCtx.fill();
+        
+        // Blue dollar sign
+        tempCtx.fillStyle = '#2E5BBA';
+        tempCtx.font = `600 ${size * 0.55}px system-ui, -apple-system, sans-serif`;
+        tempCtx.textAlign = 'center';
+        tempCtx.textBaseline = 'middle';
+        tempCtx.fillText('$', size/2, size/2);
+        
+        return tempCanvas.toDataURL('image/png');
+    }
+    
+    // Draw main icon
+    ctx.fillStyle = '#90EE90';
+    ctx.beginPath();
+    ctx.roundRect(0, 0, 512, 512, 90);
+    ctx.fill();
+    
+    ctx.fillStyle = '#2E5BBA';
+    ctx.font = '600 280px system-ui, -apple-system, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('$', 256, 256);
+    
+    // Generate download links for different sizes
+    const sizes = [57, 60, 72, 76, 114, 120, 144, 152, 180, 192, 512];
+    sizes.forEach(size => {
+        const dataUrl = drawIcon(size);
+        const link = document.createElement('a');
+        link.download = `icon-${size}x${size}.png`;
+        link.href = dataUrl;
+        link.textContent = `Download ${size}x${size}`;
+        link.style.display = 'block';
+        link.style.margin = '5px 0';
+        linksDiv.appendChild(link);
+    });
+    </script>
+</body>
+</html>
